@@ -1,10 +1,45 @@
-/* Vendored from scout/packages/ui/src/styles; canonical identity: nixos hwc.nix. */
+/* Vendored from scout/packages/ui/src/styles/theme.css. */
+@import "./palette-light.css";
+
 :root {
+  color-scheme: dark;
+
+  /* ── Canonical Semantic Tokens (HWC Dark default) ── */
+  --ground: var(--color-base-800);
+  --panel: var(--color-base-900);
+  --panel-open: var(--color-base-750);
+  --bg2: var(--color-base-700);
+  --bg3: var(--color-base-650);
+  --dialog-backdrop: rgba(14, 17, 20, 0.76);
+  --hover-tint: rgba(238, 226, 197, 0.045);
+
+  --heading: var(--color-cream-100);
+  --ink: var(--color-cream-200);
+  --body-ink: var(--color-cream-200);
+  --muted: var(--color-cream-300);
+  --eyebrow: var(--color-cream-400);
+
+  --rule: var(--color-base-600);
+  --strong-rule: var(--color-base-500);
+  --section-rule: var(--color-base-500);
+
+  --datax: var(--color-blue);
+  --business: var(--color-copper);
+  --business-dim: var(--color-copper-dim);
+  --personal: var(--color-plum);
+  --infra: var(--color-green);
+  --danger: var(--color-coral);
+
+  --primary-bg: var(--color-copper);
+  --primary-bg-hover: var(--color-copper-dim);
+  --primary-fg: var(--color-base-900);
+
   /* ── Surfaces ── */
   --surface-page: var(--color-base-800);
   --surface-card: var(--color-base-900);
+  --surface-open: var(--color-base-750);
   --surface-elevated: var(--color-base-700);
-  --surface-hover: var(--color-base-600);
+  --surface-hover: var(--color-base-650);
 
   /* ── Text ── */
   --text-heading: var(--color-cream-100);
@@ -22,6 +57,7 @@
   /* ── Borders ── */
   --border-default: var(--color-base-600);
   --border-subtle: var(--color-base-700);
+  --border-strong: var(--color-base-500);
   --border-accent: var(--color-copper);
 
   /* ── Card ── */
@@ -102,6 +138,107 @@
   --status-lost: var(--color-cream-400);
   --status-dismissed: var(--color-cream-400);
   --status-new: var(--color-cream-300);
+}
+
+:root[data-theme="light"],
+:root[data-theme="paper"],
+[data-theme="light"],
+[data-theme="paper"] {
+  --surface-page: var(--color-base-800);
+  --surface-card: var(--color-base-900);
+  --surface-open: var(--color-base-750);
+  --surface-elevated: var(--color-base-700);
+  --surface-hover: var(--color-base-650);
+
+  --text-heading: var(--color-cream-100);
+  --text-body: var(--color-cream-200);
+  --text-muted: var(--color-cream-300);
+  --text-dim: var(--color-cream-400);
+
+  --interactive-accent: var(--color-copper);
+  --interactive-accent-hover: var(--color-copper-dim);
+  --interactive-danger: var(--color-red);
+  --interactive-link: var(--color-blue);
+  --interactive-gold: var(--color-gold);
+
+  --border-default: var(--color-base-500);
+  --border-subtle: var(--color-base-600);
+  --border-strong: var(--color-base-500);
+  --border-accent: var(--color-copper);
+
+  --card-bg: var(--surface-card);
+  --card-border: var(--border-subtle);
+  --card-border-hover: var(--border-default);
+
+  --pill-bg: transparent;
+  --pill-bg-active: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  --pill-border: var(--border-default);
+  --pill-border-active: var(--border-accent);
+  --pill-fg: var(--text-dim);
+  --pill-fg-hover: var(--text-body);
+  --pill-fg-active: var(--interactive-accent);
+
+  --section-header-fg: var(--text-muted);
+  --section-divider: var(--border-subtle);
+  --section-subgroup-fg: var(--text-dim);
+  --section-rule: var(--color-cream-100);
+
+  --dropzone-bg: color-mix(in srgb, var(--interactive-accent) 6%, transparent);
+  --dropzone-border: var(--border-accent);
+
+  --input-bg: var(--color-base-750);
+  --input-border: var(--border-default);
+  --input-text: var(--text-body);
+  --input-placeholder: var(--text-dim);
+
+  --button-outline-border: var(--border-default);
+  --button-outline-text: var(--text-muted);
+  --button-outline-hover-bg: var(--surface-elevated);
+  --button-primary-bg: var(--interactive-accent);
+  --button-primary-text: var(--color-base-750);
+
+  --table-header-bg: var(--surface-elevated);
+  --table-header-text: var(--text-heading);
+  --table-row-even: var(--surface-page);
+  --table-row-odd: var(--surface-card);
+  --table-row-hover: var(--surface-elevated);
+
+  --score-bar-filled: var(--interactive-accent);
+  --score-bar-empty: var(--border-subtle);
+
+  --pipeline-bg: var(--surface-elevated);
+  --pipeline-text: var(--text-heading);
+
+  --chart-tooltip-bg: var(--surface-elevated);
+  --chart-tooltip-border: var(--border-default);
+  --chart-tooltip-text: var(--text-body);
+  --chart-bar-default: var(--interactive-accent);
+  --chart-label: var(--text-dim);
+
+  --overlap-high-color: var(--color-copper);
+  --overlap-high-bg: var(--surface-elevated);
+  --overlap-medium-color: var(--color-cream-100);
+  --overlap-medium-bg: var(--surface-elevated);
+  --overlap-low-color: var(--color-cream-300);
+  --overlap-low-bg: var(--surface-elevated);
+
+  --action-ask: var(--color-blue);
+  --action-check: var(--color-copper);
+  --action-resolve: var(--color-teal);
+  --action-escalate: var(--color-coral);
+
+  --status-contacted: var(--color-copper);
+  --status-won: var(--color-gold);
+  --status-lost: var(--color-cream-400);
+  --status-dismissed: var(--color-cream-400);
+  --status-new: var(--color-cream-300);
+}
+
+.wb-rail-toggle,
+.wb-area-select,
+.wb-refresh,
+.wb-rail-count {
+  border-color: var(--border-strong);
 }
 
 /* iOS Safari auto-zooms any text input whose font-size is below 16px. The

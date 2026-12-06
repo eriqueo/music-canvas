@@ -1,0 +1,90 @@
+/* Vendored from scout/packages/ui/src/styles/palette-light.css. */
+/* Canonical HWC Light (Warm Paper) palette — calibrated counterpart to HWC Dark.
+ * All text pairs >= 4.5:1 WCAG AA (APCA |Lc| 71.1–97.3 across ground/panel/open);
+ * control boundary (--strong-rule / --color-base-500) >= 3.09:1 across ground/panel/open.
+ */
+:root[data-theme="light"],
+:root[data-theme="paper"],
+[data-theme="light"],
+[data-theme="paper"] {
+  color-scheme: light;
+
+  /* ── Matte Warm Paper Surfaces ── */
+  --color-base-900: #efe9dc; /* recessed panel (--panel) */
+  --color-base-800: #f6f1e7; /* primary page (--ground) */
+  --color-base-750: #faf6ee; /* open detail / dialog (--panel-open) */
+  --color-base-700: #e6dfd0; /* elevated band (--bg2) */
+  --color-base-650: #dcd4c2; /* active / hover surface (--bg3) */
+  --color-base-600: #c9c0b0; /* decorative hairline rule (--rule) */
+  --color-base-500: #8c8375; /* structural rules & control outlines (--strong-rule) */
+
+  /* ── Ink Hierarchy ── */
+  --color-cream-100: #26241f; /* headings & primary ink (--heading / --ink) */
+  --color-cream-200: #33302a; /* body prose (--body-ink) */
+  --color-cream-300: #59544b; /* muted labels & metadata (--muted) */
+  --color-cream-400: #5f594f; /* dim / eyebrow metadata (--eyebrow) */
+
+  /* ── Five Calibrated HWC Light Accents ── */
+  --color-copper: #8a4631;     /* Business / primary copper */
+  --color-copper-dim: #6f3624; /* Business copper hover / dark */
+  --color-red: #a12b22;        /* Danger */
+  --color-blue: #254e63;       /* DataX / Info / Link */
+  --color-plum: #68415a;       /* Personal & Family */
+  --color-gold: #8a4631;       /* Legacy gold alias -> copper */
+  --color-teal: #345849;       /* Infra / Success */
+  --color-coral: #a12b22;      /* Legacy coral alias -> danger */
+  --color-green: #345849;      /* Sage/forest success */
+
+  /* ── Canonical Semantic Tokens (hwc-ui / broadsheet) ── */
+  --ground: #f6f1e7;
+  --panel: #efe9dc;
+  --panel-open: #faf6ee;
+  --bg2: #e6dfd0;
+  --bg3: #dcd4c2;
+  --dialog-backdrop: rgba(38, 36, 31, 0.48);
+  --hover-tint: rgba(38, 36, 31, 0.045);
+
+  --heading: #26241f;
+  --ink: #26241f;
+  --body-ink: #33302a;
+  --muted: #59544b;
+  --eyebrow: #5f594f;
+
+  --rule: #c9c0b0;
+  --strong-rule: #8c8375;
+  --section-rule: #26241f;
+
+  --datax: #254e63;
+  --business: #8a4631;
+  --business-dim: #6f3624;
+  --personal: #68415a;
+  --infra: #345849;
+  --danger: #a12b22;
+
+  /* Filled primary action contrast pair (6.49:1 on #8a4631; 8.74:1 on hover) */
+  --primary-bg: #8a4631;
+  --primary-bg-hover: #6f3624;
+  --primary-fg: #faf6ee;
+
+  /* ── Typography ── */
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── Spacing ── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* ── Radii ── */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+
+  /* ── Shadows ── */
+  --shadow-sm: none;
+  --shadow-md: none;
+}

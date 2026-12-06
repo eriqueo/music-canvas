@@ -191,3 +191,16 @@ button,select{min-width:48px;min-height:48px;-webkit-tap-highlight-color:transpa
 #save-state{font-size:11px;color:var(--text-muted)}
 body{padding-bottom:env(safe-area-inset-bottom);padding-top:env(safe-area-inset-top)}
 @media(max-width:700px){header .header-actions{gap:4px}header h1{font-size:18px}footer{gap:4px}footer p{flex:1;min-width:0}#save-state{white-space:nowrap}#save-state{margin-left:auto}}
+/* Instrument ink belongs to the canvas, independent of interface colors. */
+:root {
+  --pen-teal: #4ec9b0;
+  --pen-copper: #cf995f;
+  --pen-rose: #9d0006;
+  --pen-gold: #d79921;
+  --pen-blue: #0085ba;
+  --pen-coral: #cc4444;
+  --pen-green: #a3be8c;
+  --pen-slate: #4a4f54;
+  --pen-cream: #ebdbb2;
+  --pen-wood: #a67a4a;
+}

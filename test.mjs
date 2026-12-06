@@ -108,8 +108,13 @@ let offset=22,tick=0;const messages=[];
 while(offset<bytes.length){let delta=0,b;do{b=bytes[offset++];delta=(delta<<7)|(b&127);}while(b&128);tick+=delta;const status=bytes[offset++];if(status===255){const kind=bytes[offset++],length=bytes[offset++];offset+=length;if(kind===47)break;}else{const length=(status&240)===192?1:2;messages.push({status,data:[...bytes.slice(offset,offset+length)]});offset+=length;}}
 assert.equal(tick,24*480);assert.ok(messages.some(m=>m.status===0x99&&m.data[0]===36));assert.ok(messages.some(m=>m.status===0xc7&&m.data[0]===32));
 const palette=readFileSync(new URL('./dist/palette.css',import.meta.url),'utf8');
-for(const pen of Object.values(PENS))assert.ok(palette.includes(`${pen.token}:`),`${pen.token} must be defined`);
 const theme=readFileSync(new URL('./dist/theme.css',import.meta.url),'utf8'),style=readFileSync(new URL('./dist/style.css',import.meta.url),'utf8');
+const penColors=Object.values(PENS).map(({token}) => {
+  const color=style.match(new RegExp(`${token}:\\s*(#[0-9a-f]{6});`))?.[1];
+  assert.ok(color,`${token} must have an app-owned ink color`);
+  return color;
+});
+assert.equal(new Set(penColors).size,penColors.length,'Instrument pens must have distinct colors');
 const defined=new Set([...`${palette}\n${theme}\n${style}`.matchAll(/(--[\w-]+)\s*:/g)].map(m=>m[1]));defined.add('--pen-color'); // Set by the pen buttons at the composition root.
 for(const match of style.matchAll(/var\((--[\w-]+)/g))assert.ok(defined.has(match[1]),`${match[1]} must be defined`);
 console.log('Eight-beat tempo, ordered song pages, format migration, pitch glide, capacities, and MIDI channels passed.');

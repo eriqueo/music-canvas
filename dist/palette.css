@@ -1,32 +1,35 @@
-/* Vendored from scout/packages/ui/src/styles; canonical identity: nixos hwc.nix. */
+/* Vendored from scout/packages/ui/src/styles/palette.css. */
 :root {
   /* ── Surfaces ── */
-  --color-base-900: #1d2021;
+  --color-base-900: #1d2227;
   --color-base-800: #23282d;
-  --color-base-700: #2a2f34;
-  --color-base-600: #3a3f44;
-  --color-base-500: #4a4f54;
+  --color-base-750: #252b31;
+  --color-base-700: #2c3338;
+  --color-base-650: #32373c;
+  --color-base-600: #494e53;
+  --color-base-500: #6d7479;
 
   /* ── Text ── */
-  --color-cream-100: #ebdbb2;
-  --color-cream-200: #d5c4a1;
-  --color-cream-300: #a7aaad;
-  --color-cream-400: #6b7075;
+  --color-cream-100: #eee2c5;
+  --color-cream-200: #eaddc1;
+  --color-cream-300: #c4c8cb;
+  --color-cream-400: #9ea3a8;
 
-  /* ── Accents ── */
-  --color-copper: #cf995f;
-  --color-copper-dim: #a67a4a;
-  --color-red: #9d0006;
-  --color-blue: #0085ba;
-  --color-gold: #d79921;
-  --color-teal: #4ec9b0;
-  --color-coral: #cc4444;
-  --color-green: #a3be8c; /* sage success — matches nixos hwc.nix `success` */
+  /* ── Accents (calibrated WCAG AA 6.67–7.96:1 on #23282d) ── */
+  --color-copper: #e2ae6b;
+  --color-copper-dim: #c69352;
+  --color-red: #f19498;
+  --color-blue: #8ebae2;
+  --color-plum: #ce9fe5;
+  --color-gold: #e2ae6b;
+  --color-teal: #a8c791;
+  --color-coral: #f19498;
+  --color-green: #a8c791; /* sage success — matches nixos hwc.nix `success` */
 
   /* ── Typography ── */
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'Source Serif 4', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* ── Spacing ── */
   --space-xs: 4px;
@@ -37,11 +40,11 @@
   --space-2xl: 32px;
 
   /* ── Radii ── */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
 
   /* ── Shadows ── */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-sm: none;
+  --shadow-md: none;
 }

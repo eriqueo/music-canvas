@@ -29,18 +29,18 @@ Object.assign(INSTRUMENTS,{
 });
 export const SOUNDS = Object.fromEntries(Object.entries(INSTRUMENTS).map(([id,instrument])=>[id,instrument.label]));
 export const PENS = Object.fromEntries(Object.entries({
-  teal:{token:'--color-teal',sound:'keys'},
-  copper:{token:'--color-copper',sound:'pluck'},
-  rose:{token:'--color-red',sound:'bell'},
-  gold:{token:'--color-gold',sound:'marimba'},
-  blue:{token:'--color-blue',sound:'flute'},
-  coral:{token:'--color-coral',sound:'strings'},
-  green:{token:'--color-green',sound:'chime'},
-  slate:{token:'--color-base-500',sound:'bass'},
-  cream:{token:'--color-cream-100',sound:'chip'},
-  wood:{token:'--color-copper-dim',sound:'organ'},
+  teal:{token:'--pen-teal',sound:'keys'},
+  copper:{token:'--pen-copper',sound:'pluck'},
+  rose:{token:'--pen-rose',sound:'bell'},
+  gold:{token:'--pen-gold',sound:'marimba'},
+  blue:{token:'--pen-blue',sound:'flute'},
+  coral:{token:'--pen-coral',sound:'strings'},
+  green:{token:'--pen-green',sound:'chime'},
+  slate:{token:'--pen-slate',sound:'bass'},
+  cream:{token:'--pen-cream',sound:'chip'},
+  wood:{token:'--pen-wood',sound:'organ'},
 }).map(([id,pen])=>[id,{...pen,label:INSTRUMENTS[pen.sound].label}]));
-export const LAYERS={bass:{label:'Bass',dots:'•',token:'--color-green'},drums:{label:'Drums',dots:'••',token:'--color-gold'},arpeggio:{label:'Arpeggio',dots:'•••',token:'--color-blue'}};
+export const LAYERS={bass:{label:'Bass',dots:'•',token:'--pen-green'},drums:{label:'Drums',dots:'••',token:'--pen-gold'},arpeggio:{label:'Arpeggio',dots:'•••',token:'--pen-blue'}};
 export const DRAWING_VERSION=3;
 export const DRUMS={kick:{midi:36,duration:.16},snare:{midi:38,duration:.12},hat:{midi:42,duration:.045}};
 export function notesFor(key, scale, octave, range = 2) {
