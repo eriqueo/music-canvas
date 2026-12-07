@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# The repository gate: the same build and test steps as CI, with a local headless Chromium.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+
+for tool in node npm; do
+  if ! command -v "$tool" >/dev/null; then
+    printf 'Missing %s. Run nix shell nixpkgs#nodejs nixpkgs#chromium -c ./check.\n' "$tool" >&2
+    exit 1
+  fi
+done
+if [[ -z "${CHROMIUM_BINARY-}" ]] && ! CHROMIUM_BINARY="$(command -v chromium)" \
+  || [[ ! -x "$CHROMIUM_BINARY" ]]; then
+  echo 'Missing chromium. Run nix shell nixpkgs#nodejs nixpkgs#chromium -c ./check.' >&2
+  exit 1
+fi
+export CHROMIUM_BINARY
+
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+npm test
+node pwa-test.mjs
+node browser-test.mjs
+node offline-test.mjs
+node build.mjs dist pages-release /music-canvas/
+node offline-test.mjs /music-canvas/ pages-release
