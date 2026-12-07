@@ -1,4 +1,7 @@
 /* Vendored from scout/packages/ui/src/styles/palette.css. */
+/* GENERATED from nixos-hwc domains/home/theme/palettes/hwc.nix — do not edit by hand.
+ * Re-generate: python3 ~/.nixos/domains/home/theme/scripts/emit-css.py <styles-dir>
+ */
 :root {
   /* ── Surfaces ── */
   --color-base-900: #1d2227;
@@ -24,7 +27,7 @@
   --color-gold: #e2ae6b;
   --color-teal: #a8c791;
   --color-coral: #f19498;
-  --color-green: #a8c791; /* sage success — matches nixos hwc.nix `success` */
+  --color-green: #a8c791;
 
   /* ── Typography ── */
   --font-display: 'Source Serif 4', Georgia, serif;

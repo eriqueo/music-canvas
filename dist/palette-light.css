@@ -1,7 +1,9 @@
 /* Vendored from scout/packages/ui/src/styles/palette-light.css. */
-/* Canonical HWC Light (Warm Paper) palette — calibrated counterpart to HWC Dark.
- * All text pairs >= 4.5:1 WCAG AA (APCA |Lc| 71.1–97.3 across ground/panel/open);
- * control boundary (--strong-rule / --color-base-500) >= 3.09:1 across ground/panel/open.
+/* GENERATED from nixos-hwc domains/home/theme/palettes/hwc-light.nix — do not edit by hand.
+ * Re-generate: python3 ~/.nixos/domains/home/theme/scripts/emit-css.py <styles-dir>
+ *
+ * Canonical HWC Light (Warm Paper) palette — calibrated counterpart to HWC Dark.
+ * All text pairs >= 4.5:1 WCAG AA; control boundary (--strong-rule) >= 3.09:1.
  */
 :root[data-theme="light"],
 :root[data-theme="paper"],
@@ -61,7 +63,7 @@
   --infra: #345849;
   --danger: #a12b22;
 
-  /* Filled primary action contrast pair (6.49:1 on #8a4631; 8.74:1 on hover) */
+  /* Filled primary action contrast pair */
   --primary-bg: #8a4631;
   --primary-bg-hover: #6f3624;
   --primary-fg: #faf6ee;
