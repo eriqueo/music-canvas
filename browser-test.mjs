@@ -33,7 +33,7 @@ try{
   `});
   await send('Page.navigate',{url:target});
   let ready=false;
-  for(let i=0;i<100;i++){ready=await evaluate(`document.documentElement.dataset.ready==='true'`);if(ready)break;await sleep(100);}
+  for(let i=0;i<100;i++){ready=await evaluate(`document.documentElement?.dataset.ready==='true'`);if(ready)break;await sleep(100);}
   assert.ok(ready,'App must load');
   assert.ok(await evaluate(`!!document.querySelector('#shape')&&!!document.querySelector('#symmetry')`),'Shape and mirror controls must be wired into the app');
   assert.ok(await evaluate(`Array.from(document.querySelectorAll('[data-pen]')).every(b=>{const r=b.getBoundingClientRect();return r.x>=0&&r.right<=innerWidth&&r.width>=44;})`),'All ten instrument choices must be visible on mobile without horizontal scrolling');
